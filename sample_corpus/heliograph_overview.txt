@@ -1,0 +1,19 @@
+Heliograph Atlas: Product Overview
+
+Heliograph Atlas is a solar-powered, privacy-first weather and air-quality station for homes, classrooms, and small farms. The product measures hyper-local conditions - temperature, humidity, barometric pressure, rainfall, wind, particulate matter, and pollen load - then logs, charts, and forecasts them entirely on your own network. There is no cloud account, no subscription, and no data leaving the building unless you explicitly export it.
+
+The system has two parts. The Sky Pod is a palm-sized sensor array that mounts on a roof, balcony rail, or fence post. It charges from an integrated solar panel and talks to the house over a low-power 868/915 MHz radio link with a range of about 300 meters. The Hearth Display is an e-ink base station for the kitchen counter or hallway. It shows current conditions, a 48-hour hyper-local forecast, and a seven-day history strip, and it stores two full years of readings on a replaceable microSD card.
+
+Forecasting runs on the Hearth Display itself. A small on-device model blends barometric trend analysis with your own station's history, which means forecasts get noticeably better after the first month as the model learns the microclimate of your street - not the airport twenty kilometers away. In benchmark tests against five commercial cloud services, Atlas matched or beat their 24-hour temperature accuracy at 78 percent of test sites after six weeks of local learning.
+
+Key features:
+- Fully local data: readings never leave your network, and there is no companion cloud.
+- Solar power with a ten-day battery reserve in the Sky Pod.
+- E-ink display readable in direct sunlight, with a 45-day battery life per charge.
+- Open data: one-tap CSV and JSON export, plus a documented local REST API.
+- Home Assistant, MQTT, and Prometheus integrations out of the box.
+- Multi-pod support: link up to eight Sky Pods for gardens, greenhouses, or fields.
+
+The Atlas Local API deserves a special mention. Every reading is available at the station's local address as clean JSON, with long-polling for live dashboards. Hobbyists have built irrigation controllers, kiln monitors, and classroom science projects on top of it without writing a single line of firmware.
+
+Heliograph Atlas ships with the Sky Pod, the Hearth Display, a mounting kit, and a printed field guide. Setup takes about fifteen minutes: mount the pod, plug in the display, and walk through the on-screen pairing flow. Firmware updates are delivered as signed files you can flash from the display's USB-C port or fetch over the local API - never pushed silently from a server.

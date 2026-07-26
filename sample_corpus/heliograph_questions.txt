@@ -1,0 +1,31 @@
+Heliograph Atlas: Frequently Asked Questions
+
+What does setup involve?
+Mount the Sky Pod outdoors with the included bracket, ideally with a clear view of the sky and away from vents. Plug the Hearth Display into power indoors. The display finds the pod automatically and walks you through a three-step pairing flow. Most people see live readings within fifteen minutes of opening the box.
+
+Does Atlas need Wi-Fi or an internet connection?
+No. The Sky Pod and Hearth Display talk over their own radio link, so the core experience works with no internet at all. Wi-Fi is optional and only used for features you turn on yourself: the local REST API, MQTT publishing, and downloading signed firmware updates.
+
+How long does the battery last?
+The Sky Pod recharges from its solar panel and keeps a ten-day reserve for dark winter stretches; in three years of field testing, no pod north of Oslo ever fully drained. The Hearth Display runs about 45 days per USB-C charge thanks to its e-ink screen.
+
+How accurate are the forecasts?
+Out of the box, Atlas uses classic barometric trend forecasting, which is solid for 12 to 24 hours. After four to six weeks, the on-device model has learned your microclimate and typically matches or beats commercial cloud forecasts for next-day temperature and rain probability. Accuracy statistics for your own station are shown honestly on the display under History, then Forecast Scorecard.
+
+Where is my data stored, and can I get it out?
+Everything lives on the microSD card in the Hearth Display - about two years of five-minute readings on the included 8 GB card. Export is one tap: CSV or JSON to a USB drive, or pull anything from the local REST API. There is no Heliograph cloud, so there is nothing to delete on a server and no account to close.
+
+Is there a subscription?
+No. The purchase price is the whole price. Firmware updates, integrations, and the API are free for the life of the device.
+
+What integrations are supported?
+Home Assistant discovers Atlas automatically. MQTT publishing works with any broker, and a Prometheus endpoint is built in for people who want Grafana dashboards. The community keeps a gallery of projects - drip irrigation, greenhouse vents, a school science-fair kiosk - all driven by the local API.
+
+What if I have more than one site to monitor?
+One Hearth Display can pair with up to eight Sky Pods. Common setups include a greenhouse pod plus a garden pod, or pods at opposite ends of a smallholding. The display charts them side by side, and the API exposes each pod separately.
+
+Troubleshooting basics
+If readings stop, check line of sight and distance first - the radio link is rated for 300 meters in open air, less through thick masonry. A triple blink of the pod LED means it is in pairing mode; hold the display's dial for five seconds to re-pair. Factory reset lives under Settings, then Maintenance, and wipes the microSD card, so export your data first.
+
+Warranty and repairability
+Atlas carries a two-year warranty. The battery, microSD card, and sensor cartridges are user-replaceable with a screwdriver, and repair guides ship in the box and on the display itself.

@@ -1,0 +1,5 @@
+# Optional extras - install any subset. The core app works without all of them.
+sentence-transformers>=2.2   # semantic embeddings, auto-detected when installed
+youtube-transcript-api>=0.6  # 'add <youtube-url>' support
+pyttsx3>=2.90                # offline text-to-speech for 'podcast --tts'
+# pypdf>=4.0                 # uncomment for robust PDF text extraction
