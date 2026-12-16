@@ -1,4 +1,4 @@
-# notebooklm-lite
+# NotebookLM Lite
 
 A **local-first research companion** in the spirit of NotebookLM: feed it your
 sources (text/markdown/PDF files, web pages, YouTube transcripts), then ask
@@ -19,50 +19,26 @@ for offline text-to-speech.
 
 | File | Role |
 |---|---|
-| `cli.py` | Entry point — `add`, `ask`, `chat`, `podcast`, `status` subcommands |
-| `config.py` | Paths and environment (`.env`) in one place; `data/` layout |
-| `ingest.py` | Source loaders (files, URLs via requests + stdlib HTML-to-text, YouTube transcripts, best-effort PDF), normalization, and the ingest pipeline |
-| `chunking.py` | Paragraph/sentence-aware splitting into overlapping chunks |
-| `embeddings.py` | Default: deterministic hashed n-gram embedder (numpy only, offline, no downloads). Optional: `sentence-transformers`, auto-detected |
-| `vectorstore.py` | Cosine-similarity store persisted as `.npz` + JSONL + manifest, with MMR diverse selection |
-| `memory.py` | JSONL conversation log + preferences dict, folded into every prompt |
-| `llm.py` | Ollama HTTP client with fast reachability check, plus the extractive citation-rich fallback answerer |
-| `chat.py` | Retrieval → prompt → answer with `[source#chunk]` citations; interactive REPL with `/pref`, `/sources`, `/clear` |
-| `podcast.py` | Two-host script from MMR-selected chunks (LLM or template), saved to `data/podcast/script.md`; optional pyttsx3 TTS to WAV |
-| `sample_corpus/heliograph_overview.txt` | Fictional product doc so the demo runs instantly |
-| `sample_corpus/heliograph_questions.txt` | Fictional product FAQ, same purpose |
-| `requirements.txt` | Core deps: numpy, requests, python-dotenv |
-| `optional-requirements.txt` | Extras: sentence-transformers, youtube-transcript-api, pyttsx3 |
-| `.env.example` | `OLLAMA_MODEL=llama3.2` and other optional knobs |
-| `.gitignore` | Keeps `data/`, `.env`, caches, and audio out of git |
+| [`cli.py`](cli.py) | Entry point — `add`, `ask`, `chat`, `podcast`, `status` subcommands |
+| [`config.py`](config.py) | Paths and environment (`.env`) in one place; `data/` layout |
+| [`ingest.py`](ingest.py) | Source loaders (files, URLs via requests + stdlib HTML-to-text, YouTube transcripts, best-effort PDF), normalization, and the ingest pipeline |
+| [`chunking.py`](chunking.py) | Paragraph/sentence-aware splitting into overlapping chunks |
+| [`embeddings.py`](embeddings.py) | Default: deterministic hashed n-gram embedder (numpy only, offline, no downloads). Optional: `sentence-transformers`, auto-detected |
+| [`vectorstore.py`](vectorstore.py) | Cosine-similarity store persisted as `.npz` + JSONL + manifest, with MMR diverse selection |
+| [`memory.py`](memory.py) | JSONL conversation log + preferences dict, folded into every prompt |
+| [`llm.py`](llm.py) | Ollama HTTP client with fast reachability check, plus the extractive citation-rich fallback answerer |
+| [`chat.py`](chat.py) | Retrieval → prompt → answer with `[source#chunk]` citations; interactive REPL with `/pref`, `/sources`, `/clear` |
+| [`podcast.py`](podcast.py) | Two-host script from MMR-selected chunks (LLM or template), saved to `data/podcast/script.md`; optional pyttsx3 TTS to WAV |
+| [`sample_corpus/heliograph_overview.txt`](sample_corpus/heliograph_overview.txt) | Fictional product doc so the demo runs instantly |
+| [`sample_corpus/heliograph_questions.txt`](sample_corpus/heliograph_questions.txt) | Fictional product FAQ, same purpose |
+| [`requirements.txt`](requirements.txt) | Core deps: numpy, requests, python-dotenv |
+| [`optional-requirements.txt`](optional-requirements.txt) | Extras: sentence-transformers, youtube-transcript-api, pyttsx3 |
+| [`.env.example`](.env.example) | `OLLAMA_MODEL=llama3.2` and other optional knobs |
+| [`.gitignore`](.gitignore) | Keeps `data/`, `.env`, caches, and audio out of git |
 
 ## How it flows
 
-```mermaid
-flowchart LR
-    subgraph SRC[Sources]
-        F["Files (.txt / .md / .pdf)"]
-        U["Website URLs"]
-        Y["YouTube transcripts"]
-    end
-    F --> N["Normalize"]
-    U --> N
-    Y --> N
-    N --> C["Chunk with overlap"]
-    C --> E["Embed (hashed n-gram or sentence-transformers)"]
-    E --> V[("Vector store: .npz + JSONL")]
-    Q["Your question"] --> R["Top-k cosine retrieval"]
-    V --> R
-    M[("Memory: conversations.jsonl + preferences.json")] --> B["Prompt builder"]
-    R --> B
-    B --> D{"Ollama reachable?"}
-    D -- yes --> O["Local LLM answer"]
-    D -- no --> X["Extractive fallback"]
-    O --> A["Answer + citations"]
-    X --> A
-    A --> M
-    V -- "MMR diverse chunks" --> P["Podcast script (+ optional TTS)"]
-```
+![NotebookLM Lite · Architecture and data flow](docs/architecture.svg)
 
 ## Quickstart
 
